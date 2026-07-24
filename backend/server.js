@@ -5,8 +5,14 @@ const cors = require('cors');
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// Middleware — set CLIENT_URL on Render to your deployed frontend URL
+const corsOptions = { credentials: true };
+if (process.env.CLIENT_URL) {
+  corsOptions.origin = process.env.CLIENT_URL;
+} else {
+  corsOptions.origin = true;
+}
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Routes

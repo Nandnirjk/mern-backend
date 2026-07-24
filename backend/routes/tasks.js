@@ -46,7 +46,7 @@ router.post('/create', auth, async (req, res) => {
 // 2. GET ALL TASKS OF A SPECIFIC PROJECT (For Kanban Board)
 router.get('/project/:projectId', auth, async (req, res) => {
   try {
-    const tasks = await Task.find({ projectId: req.params.projectId }).populate('assignedTo', 'name email');
+    const tasks = await Task.find({ projectId: req.params.projectId });
     res.json(tasks);
   } catch (err) {
     res.status(500).json({ error: err.message });

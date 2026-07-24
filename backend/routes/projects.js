@@ -14,7 +14,7 @@ router.post('/create', auth, async (req, res) => {
       title,
       description,
       owner: req.user.id,
-      members: [req.user.id] // Owner khud bhi member list mein hoga
+      members: []
     });
 
     const savedProject = await newProject.save();
@@ -28,7 +28,9 @@ router.post('/create', auth, async (req, res) => {
 router.get('/my-projects', auth, async (req, res) => {
   try {
     // Wo saare projects dhoondo jismein user ya toh owner hai ya fir member array mein hai
-    const projects = await Project.find({ members: req.user.id }).populate('owner', 'name email');
+    const projects = await Project.find({
+      $or: [{ owner: req.user.id }, { members: req.user.id }]
+    }).populate('owner', 'name email');
     res.json(projects);
   } catch (err) {
     res.status(500).json({ error: err.message });
